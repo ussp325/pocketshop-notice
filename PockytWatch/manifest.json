@@ -1,0 +1,19 @@
+{
+  "manifest_version": 3,
+  "name": "Pockyt 补货提醒",
+  "version": "1.0.0",
+  "description": "检查 Pockyt Shop 美区 Apple 礼品卡的各个面额。有货时合并发送 Bark 提醒，持续有货不重复推送。",
+  "permissions": ["storage", "alarms"],
+  "host_permissions": ["https://shop.pockyt.io/*", "https://api.day.app/*"],
+  "background": { "service_worker": "worker.js", "type": "module" },
+  "action": {
+    "default_title": "Pockyt 补货提醒",
+    "default_popup": "panel.html",
+    "default_icon": { "16": "icons/16.png", "32": "icons/32.png", "48": "icons/48.png", "128": "icons/128.png" }
+  },
+  "icons": { "16": "icons/16.png", "32": "icons/32.png", "48": "icons/48.png", "128": "icons/128.png" },
+  "options_page": "panel.html",
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'none'; base-uri 'none'; connect-src https://shop.pockyt.io https://api.day.app"
+  }
+}

@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Pockyt 补货提醒</title>
+  <link rel="stylesheet" href="panel.css">
+  <script type="module" src="panel.js"></script>
+</head>
+<body>
+  <main>
+    <header>
+      <img src="icons/48.png" width="31" height="31" alt="">
+      <h1>Pockyt <span>补货提醒</span></h1>
+      <div id="mode">加载中</div>
+    </header>
+    <section class="overview">
+      <div class="heading">
+        <h2>美区 Apple 礼品卡</h2>
+        <a href="https://shop.pockyt.io/#/pages/detail/index?brand=Apple%20Gift%20Card" target="_blank" rel="noopener noreferrer" id="shop">前往商店 <svg viewBox="0 0 20 20"><path d="M5 15 15 5M6 5h9v9"/></svg></a>
+      </div>
+      <div class="headline"><strong id="summary">正在查询</strong><span id="count"></span></div>
+      <div id="offers" aria-label="各面额库存"></div>
+      <p id="warning" role="status" hidden></p>
+      <div class="row bottom">
+        <span id="time">等待首次查询</span>
+        <button id="check"><svg viewBox="0 0 20 20"><path d="M16.6 7a7 7 0 1 0 .3 5M17 2.5V7h-4.5"/></svg>立即检查</button>
+      </div>
+    </section>
+    <form>
+      <div class="row">
+        <label for="key">Bark 手机推送</label>
+        <button type="button" id="test">发送测试</button>
+      </div>
+      <input id="key" type="password" placeholder="粘贴 Bark 推送链接或设备密钥" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="2048" aria-describedby="hint">
+      <p id="hint">复制 Bark 首页的 api.day.app 链接，密钥仅保存在本机。</p>
+      <div class="row frequency">
+        <label for="minutes">检查间隔</label>
+        <select id="minutes">
+          <option value="1">每 1 分钟</option><option value="2">每 2 分钟</option>
+          <option value="5">每 5 分钟</option><option value="10">每 10 分钟</option>
+          <option value="15">每 15 分钟</option><option value="30">每 30 分钟</option>
+        </select>
+      </div>
+      <div class="actions">
+        <button id="pause" type="button" hidden>暂停</button>
+        <button id="save" type="submit">保存并开始监测</button>
+      </div>
+      <div id="result" role="status" aria-live="polite" hidden></div>
+      <div class="row foot">
+        <span id="pushTime">浏览器运行时自动检查，补货后只提醒一次。</span>
+        <button type="button" id="clear" hidden>清除密钥</button>
+      </div>
+    </form>
+  </main>
+</body>
+</html>
